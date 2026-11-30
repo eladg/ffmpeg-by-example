@@ -1,4 +1,4 @@
 ---
 title: "Gif"
-summary: "Create and convert GIF animations, and turn image sequences into looping clips."
+summary: "Generate and convert GIF animations, and turn image sequences into looping clips."
 ---
