@@ -15,6 +15,10 @@
 
   <div>
     <span class="li-description">
+      {{- /* a tag or category in an index list (/tags/, /categories/): its example count */}}
+      {{- if eq $page.Kind "term" }}
+      {{ len $page.Pages }} example{{ if ne (len $page.Pages) 1 }}s{{ end }}
+      {{- end }}
       {{ if isset $page.Params "tags" }}
         {{ if gt (len $page.Params.tags) 0 }}
 
