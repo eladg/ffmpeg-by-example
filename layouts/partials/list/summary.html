@@ -1,7 +1,8 @@
-{{- /* An example's one-line summary: the first sentence of its description as plain text,
-       at most 200 characters. Used by the homepage list and llms.txt. */ -}}
+{{- /* A page's one-line summary: the first sentence of its description as plain text, at most
+       200 characters. A tag page has no description: its `summary` (content/tags/<tag>/_index.md)
+       is used instead. Used by the list pages and llms.txt. */ -}}
 {{- /* code spans are escaped twice, so unescape twice */ -}}
-{{- $text := .Description | markdownify | plainify | htmlUnescape | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+{{- $text := .Description | default .Params.summary | default "" | markdownify | plainify | htmlUnescape | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
 
 {{- $text = replaceRE `(?i)\b(e\.g|i\.e|vs|cf)\.` "${1}\u2024" $text -}}
 {{- $summary := $text -}}

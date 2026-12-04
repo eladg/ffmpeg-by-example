@@ -14,8 +14,12 @@
 
     {{- /* every entry on one page, with the first sentence of each example's description (thin
            tag pages were flagged by Bing). No pagination: /<section>/page/N redirects here. */}}
+    {{- /* every list page uses the homepage's row (list/item.html): ▲ name, summary, meta line.
+           /tags/ and /categories/ list their terms A–Z. */}}
+    {{- $pages := .Pages }}
+    {{- if eq .Kind "taxonomy" }}{{ $pages = sort .Pages "Data.Term" }}{{ end }}
     <ul class="posts-list">
-      {{ range $page := .Pages }}
+      {{ range $page := $pages }}
         {{ partial "list/item.html" (dict "page" $page "summary" true) }}
       {{ end }}
     </ul>
@@ -24,14 +28,9 @@
       {{- with partial "tags/related.html" . }}
     <nav class="related-tags" aria-label="Related tags">
       <h2>Related tags</h2>
-      <ul>
+      <ul class="tag-list">
         {{- range . }}
-        <li>
-          <a class="posts-list-tags" href="{{ .RelPermalink }}">#{{ .Data.Term }}</a> <span class="related-tags-count">{{ len .Pages }} example{{ if ne (len .Pages) 1 }}s{{ end }}</span>
-          {{- with .Params.summary }}
-          <div class="related-tags-summary">{{ . | markdownify }}</div>
-          {{- end }}
-        </li>
+        {{ partial "tags/item.html" . }}
         {{- end }}
       </ul>
     </nav>

@@ -1,0 +1,9 @@
+{{- /* One tag in a tag list (the /tags/ index and a tag page's "Related tags"): the tag, its
+       example count and its one-sentence summary (content/tags/<tag>/_index.md), if it has one.
+       Pass the tag's term page; render it inside <ul class="tag-list">. */ -}}
+<li>
+  <a class="posts-list-tags" href="{{ .RelPermalink }}">#{{ .Data.Term }}</a> <span class="tag-list-count">{{ len .Pages }} example{{ if ne (len .Pages) 1 }}s{{ end }}</span>
+  {{- with .Params.summary }}
+  <div class="tag-list-summary">{{ . | markdownify }}</div>
+  {{- end }}
+</li>
